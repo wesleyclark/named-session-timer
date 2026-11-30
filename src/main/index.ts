@@ -7,12 +7,27 @@ import { registerIpc } from './ipc'
 import { createTray, getTrayStatus, updateTray } from './tray'
 import { isTrayState } from './trayText'
 import type { TrayCommand } from '../shared/types'
+import { pathToFileURL } from 'url'
+import { isAppUrl, isSafeExternalUrl, type AppLocation } from './security'
 
 if (is.dev) {
   app.setPath('userData', `${app.getPath('userData')}-dev`)
 }
 let mainWindow: BrowserWindow | null = null
 let quitting = false
+
+const rendererUrl = is.dev ? process.env['ELECTRON_RENDERER_URL'] : undefined
+const appLocation: AppLocation = {
+  devOrigin: rendererUrl ? new URL(rendererUrl).origin : null,
+  indexPathname: pathToFileURL(join(__dirname, '../renderer/index.html')).pathname
+}
+
+app.on('web-contents-created', (_event, contents) => {
+  contents.on('will-navigate', (event, url) => {
+    if (!isAppUrl(url, appLocation)) event.preventDefault()
+  })
+  contents.on('will-attach-webview', (event) => event.preventDefault())
+})
 
 function createWindow(): void {
   mainWindow = new BrowserWindow({
@@ -40,8 +55,8 @@ function createWindow(): void {
     mainWindow = null
   })
 
-  mainWindow.webContents.setWindowOpenHandler((details) => {
-    void shell.openExternal(details.url)
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (isSafeExternalUrl(url)) void shell.openExternal(url)
     return { action: 'deny' }
   })
 
