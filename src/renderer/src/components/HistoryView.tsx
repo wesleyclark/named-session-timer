@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { NameTotal, Session } from '../../../shared/types'
+import type { ExportFormat, NameTotal, Session } from '../../../shared/types'
 import { duration } from '../format'
 
 interface Props {
@@ -10,6 +10,7 @@ export default function HistoryView({ refreshKey }: Props): React.JSX.Element {
   const [totals, setTotals] = useState<NameTotal[]>([])
   const [open, setOpen] = useState<string | null>(null)
   const [version, setVersion] = useState(0)
+  const [exportMessage, setExportMessage] = useState('')
   const reloadKey = refreshKey + version
 
   useEffect(() => {
@@ -24,6 +25,15 @@ export default function HistoryView({ refreshKey }: Props): React.JSX.Element {
 
   const grandTotal = totals.reduce((sum, t) => sum + t.totalSec, 0)
 
+  async function exportAs(format: ExportFormat): Promise<void> {
+    try {
+      const path = await window.api.exportData(format)
+      setExportMessage(path ? `Exported to ${path}` : '')
+    } catch {
+      setExportMessage('Export failed. Please try again.')
+    }
+  }
+
   if (totals.length === 0) {
     return (
       <main className="view">
@@ -35,6 +45,11 @@ export default function HistoryView({ refreshKey }: Props): React.JSX.Element {
   return (
     <main className="view">
       <p className="message">Total focused time: {duration(grandTotal)}</p>
+      <div className="actions">
+        <button onClick={() => void exportAs('csv')}>Export CSV</button>
+        <button onClick={() => void exportAs('json')}>Export JSON</button>
+      </div>
+      {exportMessage && <p className="message">{exportMessage}</p>}
       <ul className="history">
         {totals.map((t) => (
           <li key={t.name}>
