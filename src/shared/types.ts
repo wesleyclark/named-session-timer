@@ -17,3 +17,10 @@ export interface NameTotal {
   count: number
   lastAt: string
 }
+
+export interface Api {
+  saveSession(s: NewSession): Promise<Session>
+  listSessions(name?: string): Promise<Session[]>
+  nameTotals(): Promise<NameTotal[]>
+  deleteSession(id: number): Promise<void>
+}
