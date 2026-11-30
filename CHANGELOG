@@ -1,0 +1,37 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [0.1.1] - 2026-11-30
+
+### Added
+
+- The app version is shown at the bottom of the window.
+- Default export filenames now include the local time, so repeated exports on the same day no longer collide.
+
+### Changed
+
+- Smaller installers: only the native SQLite module for the target platform and only the `en-US` locale are packaged. The Linux `.deb` dropped from 109 MB to 94 MB.
+- The release workflow now checks that each runner packages the expected native module.
+
+### Security
+
+- The renderer now runs in a sandbox.
+- The window can no longer navigate away from the app, and only `https` links open in the system browser.
+- The content security policy blocks plugins, forms, frames and base-URL changes.
+- Every IPC call is checked to come from the app's own page.
+
+### Fixed
+
+- Linux: the app icon now appears in the application menu, because sized icons are installed in place of a single 1024×1024 file.
+- Linux: the window now matches its menu entry through `desktopName`.
+- The page title and the Windows app user model ID no longer use the Electron template defaults.
+
+## [0.1.0] - 2026-11-29
+
+Initial release.
+
+[0.1.1]: https://github.com/wesleyclark/named-session-timer/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/wesleyclark/named-session-timer/releases/tag/v0.1.0

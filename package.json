@@ -1,6 +1,6 @@
 {
   "name": "named-session-timer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A named session timer with history and CSV/JSON export",
   "main": "./out/main/index.js",
   "desktopName": "named-session-timer.desktop",
