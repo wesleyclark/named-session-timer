@@ -26,15 +26,14 @@ actually spent, by date and in total. Paused time is never counted.
 Download the latest installer from the
 [Releases page](https://github.com/wesleyclark/named-session-timer/releases).
 
-| Platform                     | File         | Notes                                             |
-| ---------------------------- | ------------ | ------------------------------------------------- |
-| Linux (Debian, Ubuntu, Mint) | `.deb`       | `sudo apt install ./named-session-timer_*.deb`    |
-| Linux (other)                | `.AppImage`  | `chmod +x` and run; may need FUSE 2               |
-| Windows                      | `-setup.exe` | Unsigned: SmartScreen shows a warning             |
-| macOS (Apple Silicon)        | `.dmg`       | Unsigned: right-click, then Open, on first launch |
+| Platform                     | File         | Notes                                                                          |
+| ---------------------------- | ------------ | ------------------------------------------------------------------------------ |
+| Linux (Debian, Ubuntu, Mint) | `.deb`       | `sudo apt install ./named-session-timer_*.deb`                                 |
+| Linux (other)                | `.AppImage`  | `chmod +x` and run; may need FUSE 2                                            |
+| Windows                      | `-setup.exe` | Unsigned: on the SmartScreen warning, click **More info**, then **Run anyway** |
+| macOS (Apple Silicon)        | `.dmg`       | Unsigned: right-click, then Open, on first launch                              |
 
-Developed and tested on Linux Mint. The Windows and macOS builds come from
-CI and have not been tested on real machines.
+Developed and tested on Linux Mint. The Windows installer has been tested on Windows. The macOS build comes from CI and has not been tested on macOS.
 
 ## Your data
 
