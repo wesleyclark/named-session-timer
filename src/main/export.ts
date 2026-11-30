@@ -58,8 +58,10 @@ export function toJson(rows: Session[], exportedAt: Date = new Date()): string {
   )
 }
 
-export function exportFileName(format: ExportFormat, date: Date): string {
-  const pad = (n: number): string => String(n).padStart(2, '0')
-  const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
-  return `named-session-timer-sessions-${day}.${format}`
+const p2 = (n: number): string => String(n).padStart(2, '0')
+
+export function exportFileName(format: ExportFormat | 'json', now: Date): string {
+  const date = `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())}`
+  const time = `${p2(now.getHours())}${p2(now.getMinutes())}${p2(now.getSeconds())}`
+  return `named-session-timer-sessions-${date}-${time}.${format}`
 }

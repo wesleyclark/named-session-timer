@@ -78,12 +78,12 @@ describe('toJson', () => {
 })
 
 describe('exportFileName', () => {
-  it('uses the local date and extension', () => {
-    expect(exportFileName('csv', new Date(2026, 10, 30))).toBe(
-      'named-session-timer-sessions-2026-11-30.csv'
+  it('builds a unique default filename', () => {
+    expect(exportFileName('csv', new Date(2026, 10, 30, 14, 5, 9))).toBe(
+      'named-session-timer-sessions-2026-11-30-140509.csv'
     )
-    expect(exportFileName('json', new Date(2026, 0, 5))).toBe(
-      'named-session-timer-sessions-2026-01-05.json'
+    expect(exportFileName('json', new Date(2026, 0, 5, 9, 3, 7))).toBe(
+      'named-session-timer-sessions-2026-01-05-090307.json'
     )
   })
 })
