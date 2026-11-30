@@ -4,7 +4,12 @@
   "description": "A named session timer with history and CSV/JSON export",
   "main": "./out/main/index.js",
   "author": "Wesley Gordon Clark",
-  "homepage": "https://electron-vite.org",
+  "license": "MIT",
+  "homepage": "[https://github.com/wesleyclark/named-session-timer#readme](https://github.com/wesleyclark/named-session-timer#readme)",
+  "repository": {
+    "type": "git",
+    "url": "git+[https://github.com/wesleyclark/named-session-timer.git](https://github.com/wesleyclark/named-session-timer.git)"
+  },
   "scripts": {
     "icons": "bash scripts/make-icons.sh",
     "format": "prettier --write .",
