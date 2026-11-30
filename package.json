@@ -1,9 +1,9 @@
 {
   "name": "named-session-timer",
-  "version": "1.0.0",
-  "description": "An Electron application with React and TypeScript",
+  "version": "0.1.0",
+  "description": "A named session timer with history and CSV/JSON export",
   "main": "./out/main/index.js",
-  "author": "example.com",
+  "author": "Wesley Gordon Clark",
   "homepage": "https://electron-vite.org",
   "scripts": {
     "icons": "bash scripts/make-icons.sh",
