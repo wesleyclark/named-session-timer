@@ -1,14 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import TimerView from './components/TimerView'
+import HistoryView from './components/HistoryView'
+import TabBar, { type Tab } from './components/TabBar'
 import { useTimer, type FinishInfo } from './useTimer'
 import { clock, duration } from './format'
 
 export default function App(): React.JSX.Element {
+  const [tab, setTab] = useState<Tab>('timer')
   const [name, setName] = useState('')
   const [minutes, setMinutes] = useState(60)
   const [notes, setNotes] = useState('')
   const [names, setNames] = useState<string[]>([])
   const [message, setMessage] = useState('')
+  const [savedCount, setSavedCount] = useState(0)
 
   const live = useRef({ name, notes })
   useEffect(() => {
@@ -45,6 +49,7 @@ export default function App(): React.JSX.Element {
         })
         setMessage(`Saved ${duration(info.actualSec)} for "${n.trim()}"`)
         setNotes('')
+        setSavedCount((c) => c + 1)
         if (info.completed) {
           new Notification('Session complete', { body: `${n.trim()}: ${duration(info.actualSec)}` })
         }
@@ -64,25 +69,32 @@ export default function App(): React.JSX.Element {
   }, [timer.status, timer.remainingSec, name])
 
   return (
-    <TimerView
-      status={timer.status}
-      name={name}
-      minutes={minutes}
-      notes={notes}
-      names={names}
-      remainingSec={timer.remainingSec}
-      progress={timer.progress}
-      message={message}
-      onName={setName}
-      onMinutes={setMinutes}
-      onNotes={setNotes}
-      onStart={() => {
-        setMessage('')
-        timer.start(minutes * 60)
-      }}
-      onPause={timer.pause}
-      onResume={timer.resume}
-      onStop={timer.stop}
-    />
+    <>
+      <TabBar tab={tab} onChange={setTab} />
+      {tab === 'timer' ? (
+        <TimerView
+          status={timer.status}
+          name={name}
+          minutes={minutes}
+          notes={notes}
+          names={names}
+          remainingSec={timer.remainingSec}
+          progress={timer.progress}
+          message={message}
+          onName={setName}
+          onMinutes={setMinutes}
+          onNotes={setNotes}
+          onStart={() => {
+            setMessage('')
+            timer.start(minutes * 60)
+          }}
+          onPause={timer.pause}
+          onResume={timer.resume}
+          onStop={timer.stop}
+        />
+      ) : (
+        <HistoryView refreshKey={savedCount} />
+      )}
+    </>
   )
 }
