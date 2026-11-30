@@ -79,7 +79,11 @@ describe('toJson', () => {
 
 describe('exportFileName', () => {
   it('uses the local date and extension', () => {
-    expect(exportFileName('csv', new Date(2026, 10, 30))).toBe('focus-sessions-2026-11-30.csv')
-    expect(exportFileName('json', new Date(2026, 0, 5))).toBe('focus-sessions-2026-01-05.json')
+    expect(exportFileName('csv', new Date(2026, 10, 30))).toBe(
+      'named-session-timer-sessions-2026-11-30.csv'
+    )
+    expect(exportFileName('json', new Date(2026, 0, 5))).toBe(
+      'named-session-timer-sessions-2026-01-05.json'
+    )
   })
 })

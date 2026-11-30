@@ -61,5 +61,5 @@ export function toJson(rows: Session[], exportedAt: Date = new Date()): string {
 export function exportFileName(format: ExportFormat, date: Date): string {
   const pad = (n: number): string => String(n).padStart(2, '0')
   const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
-  return `focus-sessions-${day}.${format}`
+  return `named-session-timer-sessions-${day}.${format}`
 }

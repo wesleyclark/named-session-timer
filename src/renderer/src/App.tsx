@@ -94,7 +94,7 @@ export default function App(): React.JSX.Element {
 
   useEffect(() => {
     document.title =
-      timer.status === 'idle' ? 'Focus Timer' : `${clock(timer.remainingSec)} · ${name}`
+      timer.status === 'idle' ? 'Named Session Timer' : `${clock(timer.remainingSec)} · ${name}`
   }, [timer.status, timer.remainingSec, name])
 
   return (

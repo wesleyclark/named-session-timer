@@ -6,7 +6,7 @@ const running: TrayState = { status: 'running', name: "Wheelock's Latin", remain
 
 describe('tray text', () => {
   it('builds tooltips for each status', () => {
-    expect(trayTooltip({ status: 'idle', name: '', remaining: '' })).toBe('Focus Timer')
+    expect(trayTooltip({ status: 'idle', name: '', remaining: '' })).toBe('Named Session Timer')
     expect(trayTooltip(running)).toBe("Wheelock's Latin — 42:10 left")
     expect(trayTooltip({ ...running, status: 'paused' })).toBe(
       "Wheelock's Latin — 42:10 left (paused)"

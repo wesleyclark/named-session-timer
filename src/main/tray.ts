@@ -29,7 +29,7 @@ function buildMenu(h: Hooks): Menu {
       click: () => h.sendCommand('stop')
     },
     { type: 'separator' },
-    { label: 'Show Focus Timer', click: () => h.showWindow() },
+    { label: 'Show Named Session Timer', click: () => h.showWindow() },
     { label: 'Quit', click: () => h.requestQuit() }
   ])
 }

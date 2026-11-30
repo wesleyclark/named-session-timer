@@ -74,7 +74,7 @@ async function requestQuit(): Promise<void> {
       buttons: ['Keep running', 'Quit and discard'],
       defaultId: 0,
       cancelId: 0,
-      message: 'A focus session is still in progress.',
+      message: 'A named session is still in progress.',
       detail: 'Quitting now discards it. Use "Stop and save" first to keep the time.'
     })
     if (response === 0) return

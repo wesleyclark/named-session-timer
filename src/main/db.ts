@@ -23,7 +23,7 @@ function conn(): Database.Database {
 
 export function initDb(): void {
   if (db) return
-  db = new Database(join(app.getPath('userData'), 'focus.db'))
+  db = new Database(join(app.getPath('userData'), 'named-session-timer-sessions.db'))
   db.pragma('journal_mode = WAL')
   db.exec(`
     CREATE TABLE IF NOT EXISTS sessions (

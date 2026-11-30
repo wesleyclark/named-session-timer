@@ -10,7 +10,7 @@ export function trayTooltip(s: TrayState): string {
   const name = truncate(s.name)
   switch (s.status) {
     case 'idle':
-      return 'Focus Timer'
+      return 'Named Session Timer'
     case 'running':
       return `${name} — ${s.remaining} left`
     case 'paused':
