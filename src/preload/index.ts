@@ -2,6 +2,7 @@ import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
 import type { Api, TrayCommand } from '../shared/types'
 
 const api: Api = {
+  getVersion: () => ipcRenderer.invoke('app:version'),
   saveSession: (s) => ipcRenderer.invoke('session:save', s),
   listSessions: (name) => ipcRenderer.invoke('session:list', name),
   nameTotals: () => ipcRenderer.invoke('session:totals'),

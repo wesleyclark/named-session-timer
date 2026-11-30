@@ -199,3 +199,9 @@ button.link {
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
+.app-version {
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}

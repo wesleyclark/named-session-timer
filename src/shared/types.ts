@@ -26,6 +26,7 @@ export interface Api {
   exportData(format: ExportFormat): Promise<string | null>
   setTrayState(state: TrayState): void
   onTrayCommand(cb: (cmd: TrayCommand) => void): () => void
+  getVersion: () => Promise<string>
 }
 
 export type ExportFormat = 'csv' | 'json'

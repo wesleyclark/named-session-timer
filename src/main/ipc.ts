@@ -1,4 +1,4 @@
-import { BrowserWindow, dialog, ipcMain, type IpcMainInvokeEvent } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain, type IpcMainInvokeEvent } from 'electron'
 import { writeFile } from 'fs/promises'
 import * as db from './db'
 import { exportFileName, toCsv, toJson } from './export'
@@ -36,6 +36,7 @@ function handle(
 }
 
 export function registerIpc(): void {
+  handle('app:version', () => app.getVersion())
   handle('session:save', (_e, s: unknown) => {
     if (!isNewSession(s)) throw new Error('Invalid session payload')
     return db.insertSession({ ...s, name: s.name.trim() })

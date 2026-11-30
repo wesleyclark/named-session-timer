@@ -14,6 +14,7 @@ export default function App(): React.JSX.Element {
   const [names, setNames] = useState<string[]>([])
   const [message, setMessage] = useState('')
   const [savedCount, setSavedCount] = useState(0)
+  const [version, setVersion] = useState('')
 
   const live = useRef({ name, notes })
   useEffect(() => {
@@ -29,6 +30,16 @@ export default function App(): React.JSX.Element {
     let ignore = false
     window.api.nameTotals().then((totals) => {
       if (!ignore) setNames(totals.map((t) => t.name))
+    })
+    return () => {
+      ignore = true
+    }
+  }, [])
+
+  useEffect(() => {
+    let ignore = false
+    window.api.getVersion().then((v) => {
+      if (!ignore) setVersion(v)
     })
     return () => {
       ignore = true
@@ -124,6 +135,7 @@ export default function App(): React.JSX.Element {
       ) : (
         <HistoryView refreshKey={savedCount} />
       )}
+      {version && <footer className="app-version">Version {version}</footer>}
     </>
   )
 }
