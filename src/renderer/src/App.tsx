@@ -9,7 +9,7 @@ import type { TrayCommand } from '../../shared/types'
 export default function App(): React.JSX.Element {
   const [tab, setTab] = useState<Tab>('timer')
   const [name, setName] = useState('')
-  const [plannedSec, setPlannedSec] = useState(3600)
+  const [plannedSec, setPlannedSec] = useState(600)
   const [notes, setNotes] = useState('')
   const [names, setNames] = useState<string[]>([])
   const [message, setMessage] = useState('')
