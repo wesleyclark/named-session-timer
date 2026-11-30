@@ -40,6 +40,7 @@ linux:
     - deb
   maintainer: Wesley G. Clark <wesleygordonclark@gmail.com>
   category: Utility
+  syncDesktopName: true
 appImage:
   artifactName: ${name}-${version}.${ext}
 npmRebuild: false

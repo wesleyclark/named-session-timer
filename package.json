@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "A named session timer with history and CSV/JSON export",
   "main": "./out/main/index.js",
+  "desktopName": "named-session-timer.desktop",
   "author": "Wesley Gordon Clark",
   "license": "MIT",
   "homepage": "[https://github.com/wesleyclark/named-session-timer#readme](https://github.com/wesleyclark/named-session-timer#readme)",
