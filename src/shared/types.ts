@@ -24,6 +24,8 @@ export interface Api {
   nameTotals(): Promise<NameTotal[]>
   deleteSession(id: number): Promise<void>
   exportData(format: ExportFormat): Promise<string | null>
+  setTrayState(state: TrayState): void
+  onTrayCommand(cb: (cmd: TrayCommand) => void): () => void
 }
 
 export type ExportFormat = 'csv' | 'json'
