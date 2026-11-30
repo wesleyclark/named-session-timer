@@ -1,5 +1,5 @@
 import { Menu, Tray, nativeImage } from 'electron'
-import icon from '../../resources/icon.png?asset'
+import trayIcon from '../../resources/tray.png?asset'
 import type { TimerStatus, TrayCommand, TrayState } from '../shared/types'
 import { toggleLabel, trayStatusLine, trayTooltip } from './trayText'
 
@@ -36,7 +36,7 @@ function buildMenu(h: Hooks): Menu {
 
 export function createTray(h: Hooks): void {
   hooks = h
-  const image = nativeImage.createFromPath(icon).resize({ width: 22, height: 22 })
+  const image = nativeImage.createFromPath(trayIcon).resize({ width: 22, height: 22 })
   tray = new Tray(image)
   tray.setToolTip(trayTooltip(current))
   tray.on('click', () => h.showWindow())
