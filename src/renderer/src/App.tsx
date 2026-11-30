@@ -4,6 +4,7 @@ import HistoryView from './components/HistoryView'
 import TabBar, { type Tab } from './components/TabBar'
 import { useTimer, type FinishInfo } from './useTimer'
 import { clock, duration } from './format'
+import type { TrayCommand } from '../../shared/types'
 
 export default function App(): React.JSX.Element {
   const [tab, setTab] = useState<Tab>('timer')
@@ -62,6 +63,34 @@ export default function App(): React.JSX.Element {
   )
 
   const timer = useTimer(handleFinish)
+  const trayName = timer.status === 'idle' ? '' : name.trim()
+  const trayRemaining = timer.status === 'idle' ? '' : clock(timer.remainingSec)
+
+  useEffect(() => {
+    window.api.setTrayState({ status: timer.status, name: trayName, remaining: trayRemaining })
+  }, [timer.status, trayName, trayRemaining])
+
+  const commandRef = useRef<(cmd: TrayCommand) => void>(() => {})
+  useEffect(() => {
+    commandRef.current = (cmd) => {
+      if (cmd === 'stop') {
+        timer.stop()
+        return
+      }
+      if (timer.status === 'running') timer.pause()
+      else if (timer.status === 'paused') timer.resume()
+      else if (name.trim() && plannedSec > 0) {
+        setTab('timer')
+        setMessage('')
+        timer.start(plannedSec)
+      } else {
+        setTab('timer')
+        setMessage('Enter a session name to start.')
+      }
+    }
+  })
+
+  useEffect(() => window.api.onTrayCommand((cmd) => commandRef.current(cmd)), [])
 
   useEffect(() => {
     document.title =
