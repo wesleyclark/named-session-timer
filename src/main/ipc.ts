@@ -1,7 +1,9 @@
-import { BrowserWindow, dialog, ipcMain } from 'electron'
+import { BrowserWindow, dialog, ipcMain, type IpcMainInvokeEvent } from 'electron'
 import { writeFile } from 'fs/promises'
 import * as db from './db'
 import { exportFileName, toCsv, toJson } from './export'
+import { appLocation } from './location'
+import { isAppUrl } from './security'
 import type { NewSession } from '../shared/types'
 
 function isNewSession(v: unknown): v is NewSession {
@@ -20,21 +22,34 @@ function isNewSession(v: unknown): v is NewSession {
   )
 }
 
+function handle(
+  channel: string,
+  listener: (event: IpcMainInvokeEvent, ...args: unknown[]) => unknown
+): void {
+  ipcMain.handle(channel, (event, ...args) => {
+    const frame = event.senderFrame
+    const trusted =
+      frame !== null && frame === event.sender.mainFrame && isAppUrl(frame.url, appLocation)
+    if (!trusted) throw new Error(`Rejected IPC call from untrusted sender: ${channel}`)
+    return listener(event, ...args)
+  })
+}
+
 export function registerIpc(): void {
-  ipcMain.handle('session:save', (_e, s: unknown) => {
+  handle('session:save', (_e, s: unknown) => {
     if (!isNewSession(s)) throw new Error('Invalid session payload')
     return db.insertSession({ ...s, name: s.name.trim() })
   })
-  ipcMain.handle('session:list', (_e, name?: unknown) =>
+  handle('session:list', (_e, name?: unknown) =>
     db.listSessions(typeof name === 'string' ? name : undefined)
   )
-  ipcMain.handle('session:totals', () => db.nameTotals())
-  ipcMain.handle('session:delete', (_e, id: unknown) => {
+  handle('session:totals', () => db.nameTotals())
+  handle('session:delete', (_e, id: unknown) => {
     if (!Number.isInteger(id)) throw new Error('Invalid id')
     db.deleteSession(id as number)
   })
 
-  ipcMain.handle('export:save', async (e, format: unknown) => {
+  handle('export:save', async (e, format: unknown) => {
     if (format !== 'csv' && format !== 'json') throw new Error('Invalid export format')
     const win = BrowserWindow.fromWebContents(e.sender)
     const options = {

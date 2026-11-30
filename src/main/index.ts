@@ -4,23 +4,20 @@ import { electronApp, is, optimizer } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { closeDb, initDb } from './db'
 import { registerIpc } from './ipc'
+import { appLocation } from './location'
+import { isAppUrl, isSafeExternalUrl } from './security'
 import { createTray, getTrayStatus, updateTray } from './tray'
 import { isTrayState } from './trayText'
 import type { TrayCommand } from '../shared/types'
-import { pathToFileURL } from 'url'
-import { isAppUrl, isSafeExternalUrl, type AppLocation } from './security'
 
 if (is.dev) {
   app.setPath('userData', `${app.getPath('userData')}-dev`)
 }
+
 let mainWindow: BrowserWindow | null = null
 let quitting = false
 
 const rendererUrl = is.dev ? process.env['ELECTRON_RENDERER_URL'] : undefined
-const appLocation: AppLocation = {
-  devOrigin: rendererUrl ? new URL(rendererUrl).origin : null,
-  indexPathname: pathToFileURL(join(__dirname, '../renderer/index.html')).pathname
-}
 
 app.on('web-contents-created', (_event, contents) => {
   contents.on('will-navigate', (event, url) => {
@@ -60,8 +57,8 @@ function createWindow(): void {
     return { action: 'deny' }
   })
 
-  if (is.dev && process.env['ELECTRON_RENDERER_URL']) {
-    void mainWindow.loadURL(process.env['ELECTRON_RENDERER_URL'])
+  if (rendererUrl) {
+    void mainWindow.loadURL(rendererUrl)
   } else {
     void mainWindow.loadFile(join(__dirname, '../renderer/index.html'))
   }
@@ -104,12 +101,13 @@ if (!app.requestSingleInstanceLock()) {
   app.on('second-instance', () => showWindow())
 
   void app.whenReady().then(() => {
-    electronApp.setAppUserModelId('com.electron')
+    electronApp.setAppUserModelId('com.wesleyclark.namedsessiontimer')
     app.on('browser-window-created', (_, window) => optimizer.watchWindowShortcuts(window))
 
     initDb()
     registerIpc()
-    ipcMain.on('tray:state', (_e, state: unknown) => {
+    ipcMain.on('tray:state', (event, state: unknown) => {
+      if (!isAppUrl(event.senderFrame?.url ?? '', appLocation)) return
       if (isTrayState(state)) updateTray(state)
     })
 
