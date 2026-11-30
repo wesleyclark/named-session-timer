@@ -24,3 +24,5 @@ export interface Api {
   nameTotals(): Promise<NameTotal[]>
   deleteSession(id: number): Promise<void>
 }
+
+export type ExportFormat = 'csv' | 'json'
