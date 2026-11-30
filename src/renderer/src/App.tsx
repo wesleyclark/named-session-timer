@@ -1,3 +1,88 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import TimerView from './components/TimerView'
+import { useTimer, type FinishInfo } from './useTimer'
+import { clock, duration } from './format'
+
 export default function App(): React.JSX.Element {
-  return <h1>Named Session Timer</h1>
+  const [name, setName] = useState('')
+  const [minutes, setMinutes] = useState(60)
+  const [notes, setNotes] = useState('')
+  const [names, setNames] = useState<string[]>([])
+  const [message, setMessage] = useState('')
+
+  const live = useRef({ name, notes })
+  useEffect(() => {
+    live.current = { name, notes }
+  }, [name, notes])
+
+  const refreshNames = useCallback(async () => {
+    const totals = await window.api.nameTotals()
+    setNames(totals.map((t) => t.name))
+  }, [])
+
+  useEffect(() => {
+    let ignore = false
+    window.api.nameTotals().then((totals) => {
+      if (!ignore) setNames(totals.map((t) => t.name))
+    })
+    return () => {
+      ignore = true
+    }
+  }, [])
+
+  const handleFinish = useCallback(
+    async (info: FinishInfo) => {
+      const { name: n, notes: nt } = live.current
+      try {
+        await window.api.saveSession({
+          name: n.trim(),
+          notes: nt,
+          startedAt: info.startedAt,
+          endedAt: new Date().toISOString(),
+          plannedSec: info.plannedSec,
+          actualSec: info.actualSec,
+          completed: info.completed
+        })
+        setMessage(`Saved ${duration(info.actualSec)} for "${n.trim()}"`)
+        setNotes('')
+        if (info.completed) {
+          new Notification('Session complete', { body: `${n.trim()}: ${duration(info.actualSec)}` })
+        }
+        await refreshNames()
+      } catch {
+        setMessage('Could not save this session. Please try again.')
+      }
+    },
+    [refreshNames]
+  )
+
+  const timer = useTimer(handleFinish)
+
+  useEffect(() => {
+    document.title =
+      timer.status === 'idle' ? 'Focus Timer' : `${clock(timer.remainingSec)} · ${name}`
+  }, [timer.status, timer.remainingSec, name])
+
+  return (
+    <TimerView
+      status={timer.status}
+      name={name}
+      minutes={minutes}
+      notes={notes}
+      names={names}
+      remainingSec={timer.remainingSec}
+      progress={timer.progress}
+      message={message}
+      onName={setName}
+      onMinutes={setMinutes}
+      onNotes={setNotes}
+      onStart={() => {
+        setMessage('')
+        timer.start(minutes * 60)
+      }}
+      onPause={timer.pause}
+      onResume={timer.resume}
+      onStop={timer.stop}
+    />
+  )
 }
