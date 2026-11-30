@@ -8,6 +8,9 @@ import { createTray, getTrayStatus, updateTray } from './tray'
 import { isTrayState } from './trayText'
 import type { TrayCommand } from '../shared/types'
 
+if (is.dev) {
+  app.setPath('userData', `${app.getPath('userData')}-dev`)
+}
 let mainWindow: BrowserWindow | null = null
 let quitting = false
 
