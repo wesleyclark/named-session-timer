@@ -1,5 +1,7 @@
-import { ipcMain } from 'electron'
+import { BrowserWindow, dialog, ipcMain } from 'electron'
+import { writeFile } from 'fs/promises'
 import * as db from './db'
+import { exportFileName, toCsv, toJson } from './export'
 import type { NewSession } from '../shared/types'
 
 function isNewSession(v: unknown): v is NewSession {
@@ -30,5 +32,21 @@ export function registerIpc(): void {
   ipcMain.handle('session:delete', (_e, id: unknown) => {
     if (!Number.isInteger(id)) throw new Error('Invalid id')
     db.deleteSession(id as number)
+  })
+
+  ipcMain.handle('export:save', async (e, format: unknown) => {
+    if (format !== 'csv' && format !== 'json') throw new Error('Invalid export format')
+    const win = BrowserWindow.fromWebContents(e.sender)
+    const options = {
+      defaultPath: exportFileName(format, new Date()),
+      filters: [{ name: format.toUpperCase(), extensions: [format] }]
+    }
+    const result = win
+      ? await dialog.showSaveDialog(win, options)
+      : await dialog.showSaveDialog(options)
+    if (result.canceled || !result.filePath) return null
+    const rows = db.listSessions()
+    await writeFile(result.filePath, format === 'csv' ? toCsv(rows) : toJson(rows), 'utf8')
+    return result.filePath
   })
 }
