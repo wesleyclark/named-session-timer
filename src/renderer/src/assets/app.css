@@ -115,3 +115,69 @@ button.primary {
   color: var(--muted);
   font-size: 14px;
 }
+.tabs {
+  display: flex;
+  gap: 6px;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 14px 20px 0;
+}
+button.tab {
+  padding: 8px 14px;
+  background: none;
+  color: var(--muted);
+}
+button.tab.active {
+  background: var(--card);
+  color: var(--fg);
+}
+.history,
+.sessions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 6px;
+  text-align: left;
+}
+.history-name {
+  font-weight: 600;
+}
+.history-meta {
+  color: var(--muted);
+}
+.sessions {
+  margin-bottom: 10px;
+  padding: 4px 14px;
+}
+.sessions li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--card);
+}
+.session-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.session-notes {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+.badge {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+button.link {
+  margin-top: 4px;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+}
