@@ -15,17 +15,20 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
+            native: linux-x64.node
             script: build:linux
             name: linux
             files: |
               dist/*.AppImage
               dist/*.deb
           - os: windows-latest
+            native: win32-x64.node
             script: build:win
             name: windows
             files: |
               dist/*-setup.exe
           - os: macos-latest
+            native: darwin-arm64.node
             script: build:mac
             name: macos
             files: |
@@ -46,6 +49,13 @@ jobs:
       - run: npm ci
       - run: npm run test
       - run: npm run ${{ matrix.script }} -- --publish never
+
+      - name: Verify native module is packaged
+        shell: bash
+        run: |
+          find dist -path '*app.asar.unpacked*' -name '*.node'
+          test "$(find dist -path '*app.asar.unpacked*' -name '*.node' | wc -l)" -eq 1
+          test -n "$(find dist -path '*app.asar.unpacked*' -name '${{ matrix.native }}')"
 
       - uses: actions/upload-artifact@v7
         with:

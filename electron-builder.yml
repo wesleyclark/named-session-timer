@@ -11,6 +11,10 @@ files:
   - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
   - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
   - '!{assets,scripts}/**'
+  - '!node_modules/better-sqlite3/{deps,src}/**'
+  - '!node_modules/better-sqlite3/prebuilds/!(${platform}-${arch}).node'
+electronLanguages:
+  - en-US
 asarUnpack:
   - resources/**
   - '**/*.node'
