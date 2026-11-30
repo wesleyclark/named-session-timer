@@ -78,15 +78,6 @@ textarea:focus {
 textarea {
   resize: vertical;
 }
-.minutes {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--muted);
-}
-.minutes input {
-  width: 100px;
-}
 .actions {
   display: flex;
   gap: 10px;
@@ -180,4 +171,31 @@ button.link {
   background: none;
   color: var(--muted);
   font-size: 12px;
+}
+.duration {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.duration legend {
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.duration-fields {
+  display: flex;
+  gap: 10px;
+}
+.duration label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.duration input {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }

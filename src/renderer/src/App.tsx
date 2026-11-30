@@ -8,7 +8,7 @@ import { clock, duration } from './format'
 export default function App(): React.JSX.Element {
   const [tab, setTab] = useState<Tab>('timer')
   const [name, setName] = useState('')
-  const [minutes, setMinutes] = useState(60)
+  const [plannedSec, setPlannedSec] = useState(3600)
   const [notes, setNotes] = useState('')
   const [names, setNames] = useState<string[]>([])
   const [message, setMessage] = useState('')
@@ -75,18 +75,18 @@ export default function App(): React.JSX.Element {
         <TimerView
           status={timer.status}
           name={name}
-          minutes={minutes}
+          plannedSec={plannedSec}
           notes={notes}
           names={names}
           remainingSec={timer.remainingSec}
           progress={timer.progress}
           message={message}
           onName={setName}
-          onMinutes={setMinutes}
+          onPlannedSec={setPlannedSec}
           onNotes={setNotes}
           onStart={() => {
             setMessage('')
-            timer.start(minutes * 60)
+            timer.start(plannedSec)
           }}
           onPause={timer.pause}
           onResume={timer.resume}

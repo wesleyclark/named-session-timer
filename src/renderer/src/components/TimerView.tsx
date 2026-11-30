@@ -1,17 +1,18 @@
 import ProgressRing from './ProgressRing'
+import DurationInput from './DurationInput'
 import { clock } from '../format'
 
 interface Props {
   status: 'idle' | 'running' | 'paused'
   name: string
-  minutes: number
+  plannedSec: number
   notes: string
   names: string[]
   remainingSec: number
   progress: number
   message: string
   onName: (v: string) => void
-  onMinutes: (v: number) => void
+  onPlannedSec: (v: number) => void
   onNotes: (v: string) => void
   onStart: () => void
   onPause: () => void
@@ -21,8 +22,8 @@ interface Props {
 
 export default function TimerView(p: Props): React.JSX.Element {
   const idle = p.status === 'idle'
-  const canStart = p.name.trim().length > 0 && p.minutes > 0
-  const label = clock(idle ? p.minutes * 60 : p.remainingSec)
+  const canStart = p.name.trim().length > 0 && p.plannedSec > 0
+  const label = clock(idle ? p.plannedSec : p.remainingSec)
 
   return (
     <main className="view">
@@ -42,17 +43,7 @@ export default function TimerView(p: Props): React.JSX.Element {
         ))}
       </datalist>
 
-      <label className="minutes">
-        Minutes
-        <input
-          type="number"
-          min={1}
-          max={600}
-          value={p.minutes}
-          disabled={!idle}
-          onChange={(e) => p.onMinutes(Math.min(600, Math.max(1, Number(e.target.value) || 1)))}
-        />
-      </label>
+      <DurationInput totalSec={p.plannedSec} disabled={!idle} onChange={p.onPlannedSec} />
 
       <textarea
         placeholder="Notes (e.g. Chapter 4, third declension)"
