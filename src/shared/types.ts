@@ -27,3 +27,13 @@ export interface Api {
 }
 
 export type ExportFormat = 'csv' | 'json'
+
+export type TimerStatus = 'idle' | 'running' | 'paused'
+
+export interface TrayState {
+  status: TimerStatus
+  name: string
+  remaining: string
+}
+
+export type TrayCommand = 'toggle' | 'stop'
